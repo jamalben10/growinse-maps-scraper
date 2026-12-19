@@ -22,13 +22,7 @@ else
 fi
 
 if [ -z "${SCRAPER_API_KEY:-}" ]; then
-  read -rsp "SCRAPER_API_KEY (long random value): " SCRAPER_API_KEY
-  echo
-fi
-
-if [ -z "$SCRAPER_API_KEY" ]; then
-  echo "SCRAPER_API_KEY is required." >&2
-  exit 1
+  SCRAPER_API_KEY="$(openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 fi
 
 $SUDO docker build -t growinse-maps-scraper "$DIR"
