@@ -66,7 +66,7 @@ def load_types(folder=None):
 TYPES = load_types()
 TYPES_JS = json.dumps(TYPES).replace("</", "<\\/")  # the What list, inlined in the page script
 _cities, _cities_lock = None, threading.Lock()
-ENV_KEYS = ("SCRAPER_PORT", "SCRAPER_API_KEY", "SCRAPER_HEADLESS")
+ENV_KEYS = ("SCRAPER_PORT", "SCRAPER_API_KEY", "SCRAPER_HEADLESS", "SCRAPER_ALLOWED_HOSTS")
 MAX_BODY = 1 << 20
 LOCAL = r"(localhost|127\.0\.0\.1|\[::1\])"
 HOST_OK = re.compile(rf"^{LOCAL}(:\d{{1,5}})?$", re.I)
@@ -948,6 +948,7 @@ def main():
         sys.exit("✗ --host 0.0.0.0 is for the Docker image only. On this machine the engine listens on "
                  "127.0.0.1, which keeps other machines out.")
     env = read_env()
+    os.environ["SCRAPER_ALLOWED_HOSTS"] = env.get("SCRAPER_ALLOWED_HOSTS", "")
     if "*" in _allowed_hosts() and not env["SCRAPER_API_KEY"]:
         sys.exit("✗ SCRAPER_ALLOWED_HOSTS=* requires SCRAPER_API_KEY so the public engine is not open")
     try:
